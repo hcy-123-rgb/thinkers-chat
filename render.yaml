@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: thinkers-chat
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: node server.js
+    envVars:
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: PORT
+        value: "10000"
