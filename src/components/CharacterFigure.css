@@ -1,0 +1,677 @@
+/* ==========================================
+   CharacterFigure — 类人型 MBTI 风格人物
+   ========================================== */
+
+/* ----- 容器 ----- */
+.char-figure {
+  position: relative;
+  width: 120px;
+  height: 190px;
+  user-select: none;
+}
+
+.char-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  animation: charFloat 3.8s ease-in-out infinite;
+}
+
+/* ----- 头发（后层） ----- */
+.char-hair-back {
+  position: absolute;
+  z-index: 0;
+}
+
+/* ----- 耳朵 ----- */
+.char-ear {
+  position: absolute;
+  top: 18px;
+  width: 9px;
+  height: 15px;
+  background: var(--ch-skin);
+  border-radius: 45%;
+  z-index: 1;
+  box-shadow: inset -1px -1px 3px rgba(0,0,0,0.08);
+}
+.char-ear.l { left: -5px; }
+.char-ear.r { right: -5px; }
+
+/* ----- 头 ----- */
+.char-head {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  background: var(--ch-skin);
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: inset -5px -6px 12px rgba(0,0,0,0.1),
+              inset 3px 3px 8px rgba(255,255,255,0.1);
+}
+
+/* ----- 脸 ----- */
+.char-face {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 29px;
+  height: 25px;
+}
+
+/* 眉毛 */
+.char-eyebrow {
+  position: absolute;
+  top: 0;
+  width: 9px;
+  height: 3px;
+  background: var(--ch-hair, #4a3728);
+  border-radius: 2px;
+}
+.char-eyebrow.l { left: 0; }
+.char-eyebrow.r { right: 0; }
+
+/* 眼睛 */
+.char-eye {
+  position: absolute;
+  top: 5px;
+  width: 6.5px;
+  height: 7.5px;
+  background: #1a1a28;
+  border-radius: 50%;
+  animation: charBlink 4.2s ease-in-out infinite;
+  overflow: visible;
+}
+.char-eye.l { left: 2px; }
+.char-eye.r { right: 2px; }
+
+/* 眼睛高光 */
+.char-eye::after {
+  content: '';
+  position: absolute;
+  top: 1.5px;
+  right: 1px;
+  width: 2px;
+  height: 2px;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.55;
+}
+
+/* 鼻子 */
+.char-nose {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 5px;
+  background: var(--ch-skin-shadow, rgba(0,0,0,0.08));
+  border-radius: 0 0 50% 50%;
+}
+
+/* 嘴巴 */
+.char-mouth {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 5px;
+  background: rgba(0,0,0,0.14);
+  border-radius: 0 0 50% 50%;
+}
+
+/* ----- 头发（前层 / 刘海） ----- */
+.char-hair-front {
+  position: absolute;
+  z-index: 4;
+}
+
+/* ----- 脖子 ----- */
+.char-neck {
+  position: absolute;
+  top: 47px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 10px;
+  background: var(--ch-skin-shadow);
+  border-radius: 3px;
+  z-index: 2;
+}
+
+/* ----- 手臂 + 手 ----- */
+.char-arms {
+  position: absolute;
+  top: 55px;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+.char-arm {
+  position: absolute;
+  top: 0;
+  width: 11px;
+  height: 54px;
+  background: var(--ch-clothing);
+  border-radius: 8px 8px 5px 5px;
+  box-shadow: inset -1px 0 4px rgba(0,0,0,0.06);
+}
+.char-arm.l { left: 27px; }
+.char-arm.r { right: 27px; }
+
+/* 手 */
+.char-hand {
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 15px;
+  background: var(--ch-skin);
+  border-radius: 48%;
+  z-index: 5;
+  box-shadow: inset 0 1px 3px rgba(255,255,255,0.2);
+}
+
+/* ----- 躯干 + 衣服 ----- */
+.char-torso {
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 54px;
+  background: var(--ch-clothing);
+  border-radius: 15px 15px 10px 10px;
+  z-index: 3;
+  box-shadow: inset 0 -6px 12px rgba(0,0,0,0.1),
+              0 2px 4px rgba(0,0,0,0.15);
+}
+
+.char-clothing {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: visible;
+}
+
+/* ----- 腿 ----- */
+.char-legs {
+  position: absolute;
+  top: 107px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36px;
+  height: 43px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.char-leg {
+  position: relative;
+  width: 13px;
+  height: 43px;
+  background: var(--ch-clothing-dark);
+  border-radius: 0 0 7px 7px;
+}
+
+/* 脚 / 鞋 */
+.char-foot {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 19px;
+  height: 10px;
+  background: var(--ch-footwear);
+  border-radius: 7px 10px 6px 6px;
+  box-shadow: 0 2px 3px rgba(0,0,0,0.2);
+}
+
+/* ----- 配饰 ----- */
+.char-accessory {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* ============================================ */
+/*            ADLER — 个体心理学                 */
+/*   短发 · 圆框眼镜 · 西装 · 领结               */
+/* ============================================ */
+.figure-adler {
+  --ch-hair: #6b4c3b;
+  --ch-hair-light: #8b6b5b;
+  --ch-skin: #f0c8a0;
+  --ch-skin-shadow: #dba882;
+  --ch-clothing: #3a3d4a;
+  --ch-clothing-dark: #282b35;
+  --ch-footwear: #1a1c24;
+  --ch-accent: #8b2c3a;
+  --ch-collar: #e8e0d8;
+}
+
+.figure-adler .char-hair-back {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 54px;
+  height: 30px;
+  background: var(--ch-hair);
+  border-radius: 54% 54% 0 0;
+}
+
+.figure-adler .char-hair-front {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 22px;
+  background: var(--ch-hair);
+  border-radius: 50% 50% 28% 28%;
+}
+
+.figure-adler .char-hair-front::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 8px;
+  width: 2px;
+  height: 13px;
+  background: var(--ch-hair-light);
+  opacity: 0.35;
+}
+
+/* 圆框眼镜 */
+.figure-adler .char-accessory {
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 37px;
+  height: 16px;
+  border: 2.5px solid #4a3728;
+  border-radius: 50%;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.figure-adler .char-accessory::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 3px;
+  background: #4a3728;
+  border-radius: 2px;
+}
+
+/* 衬衫领 + 领结 */
+.figure-adler .char-clothing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 11px solid var(--ch-collar);
+}
+
+.figure-adler .char-clothing::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 11px solid var(--ch-accent);
+}
+
+
+/* ============================================ */
+/*            JUNG — 分析心理学                  */
+/*   长发 · 白胡子 · 紫袍                        */
+/* ============================================ */
+.figure-jung {
+  --ch-hair: #e4e4e4;
+  --ch-hair-light: #f5f5f5;
+  --ch-skin: #f5e0c8;
+  --ch-skin-shadow: #e0c8a8;
+  --ch-clothing: #4a3a6a;
+  --ch-clothing-dark: #352a4e;
+  --ch-footwear: #1e1830;
+}
+
+.figure-jung .char-hair-back {
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 58px;
+  height: 68px;
+  background: var(--ch-hair);
+  border-radius: 42% 42% 18% 18%;
+}
+
+.figure-jung .char-hair-front {
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 53px;
+  height: 18px;
+  background: var(--ch-hair);
+  border-radius: 50%;
+}
+
+/* 大胡子 */
+.figure-jung .char-accessory {
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 26px;
+  background: var(--ch-hair);
+  border-radius: 0 0 50% 50%;
+}
+
+.figure-jung .char-accessory::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  width: 38px;
+  height: 15px;
+  background: var(--ch-hair);
+  border-radius: 0 0 18px 18px;
+}
+
+/* 长袍 V 领 */
+.figure-jung .char-clothing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 18px solid var(--ch-clothing-dark);
+}
+
+
+/* ============================================ */
+/*            ROGERS — 人本主义                  */
+/*   柔和发型 · 开衫 · 温暖微笑                  */
+/* ============================================ */
+.figure-rogers {
+  --ch-hair: #b8a088;
+  --ch-hair-light: #d4c0a8;
+  --ch-skin: #f5dcc3;
+  --ch-skin-shadow: #e0c4a8;
+  --ch-clothing: #4a9c7c;
+  --ch-clothing-dark: #357a5e;
+  --ch-footwear: #2a5040;
+  --ch-accent: #e8e0d0;
+}
+
+.figure-rogers .char-hair-back {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 53px;
+  height: 27px;
+  background: var(--ch-hair);
+  border-radius: 52% 52% 0 0;
+}
+
+.figure-rogers .char-hair-front {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 51px;
+  height: 20px;
+  background: var(--ch-hair-light);
+  border-radius: 52% 52% 28% 32%;
+}
+
+/* 开衫 V 领 + 内搭衬衫 */
+.figure-rogers .char-clothing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 12px solid var(--ch-accent);
+}
+
+/* 温暖微笑 */
+.figure-rogers .char-mouth {
+  width: 14px;
+  height: 6px;
+  background: transparent;
+  border-bottom: 2.5px solid rgba(0,0,0,0.16);
+  border-radius: 0 0 9px 9px;
+}
+
+
+/* ============================================ */
+/*          AINSWORTH — 依恋理论                 */
+/*   波波头 · 半框眼镜 · 西装外套                 */
+/* ============================================ */
+.figure-ainsworth {
+  --ch-hair: #5a4030;
+  --ch-hair-light: #7a6050;
+  --ch-skin: #f0dcc8;
+  --ch-skin-shadow: #d8c0a8;
+  --ch-clothing: #3a5070;
+  --ch-clothing-dark: #283a52;
+  --ch-footwear: #1a2230;
+  --ch-accent: #e0d8d0;
+}
+
+.figure-ainsworth .char-hair-back {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 44px;
+  background: var(--ch-hair);
+  border-radius: 52% 52% 10% 10%;
+}
+
+.figure-ainsworth .char-hair-front {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 24px;
+  background: var(--ch-hair);
+  border-radius: 52% 52% 18% 22%;
+}
+
+/* 侧分刘海 */
+.figure-ainsworth .char-hair-front::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 18px;
+  height: 18px;
+  background: var(--ch-hair-light);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+/* 半框眼镜 */
+.figure-ainsworth .char-accessory {
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 14px;
+  border: 2px solid #2c3e50;
+  border-radius: 44%;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+}
+
+.figure-ainsworth .char-accessory::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 3px;
+  background: #2c3e50;
+  border-radius: 2px;
+}
+
+/* 衬衫领 */
+.figure-ainsworth .char-clothing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 10px solid var(--ch-accent);
+}
+
+
+/* ============================================ */
+/*          BEAUVOIR — 存在主义                  */
+/*   头巾 · 耳饰 · 优雅连衣裙 · 胸针              */
+/* ============================================ */
+.figure-beauvoir {
+  --ch-hair: #3a1a1a;
+  --ch-hair-light: #5a2a2a;
+  --ch-skin: #f5e0d0;
+  --ch-skin-shadow: #e0c8b0;
+  --ch-clothing: #6a3040;
+  --ch-clothing-dark: #4a2030;
+  --ch-footwear: #2a1520;
+  --ch-accent: #c49450;
+}
+
+.figure-beauvoir .char-hair-back {
+  display: none;
+}
+
+.figure-beauvoir .char-hair-front {
+  display: none;
+}
+
+/* 头巾 */
+.figure-beauvoir .char-accessory {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 30px;
+  background: var(--ch-hair);
+  border-radius: 52% 52% 0 0;
+}
+
+/* 头巾侧边垂布 */
+.figure-beauvoir .char-accessory::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: -10px;
+  width: 14px;
+  height: 24px;
+  border-left: 2.5px solid var(--ch-hair-light);
+  border-radius: 0 60% 0 0;
+  transform: rotate(-15deg);
+}
+
+/* 耳饰 */
+.figure-beauvoir .char-accessory::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  right: -13px;
+  width: 6px;
+  height: 6px;
+  background: var(--ch-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgba(196,148,80,0.5);
+}
+
+/* 连衣裙领口 */
+.figure-beauvoir .char-clothing::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 26px;
+  height: 12px;
+  background: var(--ch-skin);
+  border-radius: 0 0 50% 50%;
+}
+
+/* 胸针 */
+.figure-beauvoir .char-clothing::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  background: var(--ch-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 5px rgba(196,148,80,0.4);
+}
+
+
+/* ============================================ */
+/*                大号版（对话页）                */
+/* ============================================ */
+.figure-large {
+  width: 156px;
+  height: 247px;
+}
+
+.figure-large .char-body {
+  transform: scale(1.3);
+  transform-origin: top center;
+}
+
+
+/* ============================================ */
+/*                   动画                        */
+/* ============================================ */
+@keyframes charFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes charBlink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.06); }
+}

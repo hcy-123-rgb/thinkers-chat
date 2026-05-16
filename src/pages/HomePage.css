@@ -1,0 +1,48 @@
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.home-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.home-title {
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: #d4d4e0;
+  letter-spacing: 0.08em;
+  margin: 0 0 10px;
+}
+
+.home-subtitle {
+  font-size: 0.82rem;
+  color: #555;
+  font-weight: 400;
+  margin: 0;
+  letter-spacing: 0.06em;
+}
+
+.home-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: 960px;
+  width: 100%;
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+  .home-grid {
+    gap: 10px;
+  }
+  .home-title {
+    font-size: 1.4rem;
+  }
+}
